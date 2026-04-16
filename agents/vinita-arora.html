@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Report — Vinita Arora</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #f7f8fa;
+      color: #0d1f3c;
+      min-height: 100vh;
+      padding: 48px 16px 64px;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: #fff;
+      border: 1px solid #e3e7ef;
+      border-radius: 12px;
+      padding: 36px 36px 32px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    .header-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 3px solid #e3e7ef;
+    }
+
+    .header-info {
+      flex: 1;
+    }
+
+    .header-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7a99;
+      margin-bottom: 6px;
+    }
+
+    .header-name {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0d1f3c;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .header-meta {
+      font-size: 14px;
+      color: #4a5875;
+      line-height: 1.6;
+    }
+
+    .header-date {
+      font-size: 12px;
+      color: #9aa5be;
+      margin-top: 12px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6b7a99;
+      margin-bottom: 12px;
+      margin-top: 36px;
+    }
+
+    /* ── STAT CARDS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e3e7ef;
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #6b7a99;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0d1f3c;
+      line-height: 1;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: #9aa5be;
+      margin-top: 4px;
+    }
+
+    /* ── ENGAGEMENT SCORE ── */
+    .score-card {
+      background: #fff;
+      border: 1px solid #e3e7ef;
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+
+    .score-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .score-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0d1f3c;
+    }
+
+    .score-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: #c0392b;
+    }
+
+    .score-denom {
+      font-size: 14px;
+      color: #9aa5be;
+      font-weight: 400;
+    }
+
+    .score-bar-bg {
+      background: #f0f2f7;
+      border-radius: 6px;
+      height: 10px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #c0392b, #e74c3c);
+      border-radius: 6px;
+      transition: width 1s ease;
+    }
+
+    .score-desc {
+      font-size: 12px;
+      color: #6b7a99;
+      margin-top: 10px;
+    }
+
+    /* ── REVENUE AT RISK ── */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .risk-card {
+      background: #fff;
+      border: 1px solid #e3e7ef;
+      border-radius: 10px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .risk-label {
+      font-size: 11px;
+      color: #6b7a99;
+      font-weight: 500;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .risk-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0d1f3c;
+    }
+
+    .annual-risk {
+      background: #fff5f5;
+      border: 1.5px solid #f5c6c6;
+      border-radius: 10px;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .annual-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0d1f3c;
+    }
+
+    .annual-sub {
+      font-size: 12px;
+      color: #9aa5be;
+      margin-top: 2px;
+    }
+
+    .annual-amount {
+      font-size: 32px;
+      font-weight: 800;
+      color: #c0392b;
+      letter-spacing: -0.5px;
+    }
+
+    /* ── KEY INSIGHT ── */
+    .insight-card {
+      background: #f0f4ff;
+      border: 1px solid #c7d3f0;
+      border-left: 4px solid #2c5fad;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 36px;
+    }
+
+    .insight-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #1a2f5a;
+      font-style: italic;
+    }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #0d1f3c;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 16px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: background 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: #1a3461;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid #e3e7ef;
+      padding-top: 24px;
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 11px;
+      color: #b0b9ce;
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 520px) {
+      .header { flex-direction: column; align-items: center; text-align: center; padding: 28px 20px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .risk-grid { grid-template-columns: 1fr; }
+      .annual-risk { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="header">
+      <img
+        class="header-photo"
+        src="https://photos.zillowstatic.com/fp/b605845a7e93b6f51b3b5d7e43ed3d46-h_l.jpg"
+        alt="Vinita Arora"
+      />
+      <div class="header-info">
+        <div class="header-label">Confidential Agent Report</div>
+        <div class="header-name">Vinita Arora</div>
+        <div class="header-meta">
+          Keller Williams Infinity &nbsp;·&nbsp; Naperville, IL<br />
+          24 years in real estate
+        </div>
+        <div class="header-date">Prepared April 16, 2026</div>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE STATS -->
+    <div class="section-label">Performance Overview</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Sales last 12 months</div>
+        <div class="stat-value">13</div>
+        <div class="stat-sub">closed transactions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Career sales</div>
+        <div class="stat-value">307</div>
+        <div class="stat-sub">total transactions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Average deal price</div>
+        <div class="stat-value">$571K</div>
+        <div class="stat-sub">per transaction</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Reviews</div>
+        <div class="stat-value">62</div>
+        <div class="stat-sub">client reviews</div>
+      </div>
+    </div>
+
+    <!-- CLIENT ENGAGEMENT SCORE -->
+    <div class="section-label">Client Engagement Score</div>
+    <div class="score-card">
+      <div class="score-header">
+        <div class="score-title">Lead Response Availability</div>
+        <div class="score-number">20 <span class="score-denom">/ 100</span></div>
+      </div>
+      <div class="score-bar-bg">
+        <div class="score-bar-fill"></div>
+      </div>
+      <div class="score-desc">
+        Score reflects estimated call availability relative to inbound lead volume and field time.
+        Agents scoring below 40 are considered high-risk for missed opportunities.
+      </div>
+    </div>
+
+    <!-- KEY INSIGHT -->
+    <div class="section-label">Key Insight</div>
+    <div class="insight-card">
+      <p>"Preferred realtor for Pulte, Lennar and DR Horton — spending hours on construction sites where calls go unanswered. At $571K average deal size, one missed call is a $17,130 opportunity gone."</p>
+    </div>
+
+    <!-- REVENUE AT RISK -->
+    <div class="section-label">Revenue at Risk</div>
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-label">Missed leads<br />per month</div>
+        <div class="risk-value">7</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-label">Commission<br />per deal</div>
+        <div class="risk-value">$17,130</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-label">Revenue at risk<br />per month</div>
+        <div class="risk-value">$23,982</div>
+      </div>
+    </div>
+
+    <div class="annual-risk">
+      <div>
+        <div class="annual-label">Annual revenue at risk</div>
+        <div class="annual-sub">based on current lead loss rate</div>
+      </div>
+      <div class="annual-amount">$287,784</div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <a class="cta-btn" href="https://cal.com/ashish-agrawal-i1nu6l/15min" target="_blank" rel="noopener">
+        See how to recover this revenue
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>
+        This report was prepared using publicly available real estate transaction data and
+        estimated lead volume models. Commission figures are approximations based on average
+        deal price and standard brokerage rates. This is not a guarantee of earnings or
+        business performance. For informational purposes only.
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
